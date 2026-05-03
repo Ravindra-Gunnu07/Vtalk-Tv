@@ -1,0 +1,14 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "tps9HcSZ6gP67pgMH6yMA"
+uri = "file://artifacts/vtalk-tv/public/hero-studio.png"
+type = "image"
+title = "Professional TV broadcast studio"
+
+[[generated]]
+id = "DBtCoWiW6LvMldxw6WeH9"
+uri = "file://artifacts/vtalk-tv/public/ceo-portrait.png"
+type = "image"
+title = "Professional media CEO portrait"
