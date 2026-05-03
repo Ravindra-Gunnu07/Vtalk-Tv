@@ -54,9 +54,9 @@ export default function About() {
               </div>
             </div>
 
-            {/* CEO name — immediately below image */}
+            {/* CEO name — slightly below image with clear spacing */}
             <motion.p
-              className="text-base font-semibold text-foreground text-center mt-1"
+              className="text-base font-semibold text-foreground text-center mt-4"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}

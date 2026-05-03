@@ -187,7 +187,7 @@ export default function Contact() {
                         <FormLabel>Name</FormLabel>
                         <FormControl>
                           <Input
-                            placeholder="John Doe"
+                            placeholder=""
                             className="bg-background"
                             {...field}
                             data-testid="input-contact-name"
@@ -205,7 +205,7 @@ export default function Contact() {
                         <FormLabel>Email</FormLabel>
                         <FormControl>
                           <Input
-                            placeholder="john@example.com"
+                            placeholder=""
                             type="email"
                             className="bg-background"
                             {...field}
@@ -224,7 +224,7 @@ export default function Contact() {
                         <FormLabel>Subject</FormLabel>
                         <FormControl>
                           <Input
-                            placeholder="Sponsorship Inquiry"
+                            placeholder=""
                             className="bg-background"
                             {...field}
                             data-testid="input-contact-subject"
@@ -242,7 +242,7 @@ export default function Contact() {
                         <FormLabel>Message</FormLabel>
                         <FormControl>
                           <Textarea
-                            placeholder="How can we work together?"
+                            placeholder=""
                             className="min-h-[120px] bg-background resize-none"
                             {...field}
                             data-testid="input-contact-message"

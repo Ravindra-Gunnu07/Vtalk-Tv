@@ -1,7 +1,5 @@
 import React from "react";
 import { SiYoutube, SiX, SiInstagram, SiFacebook } from "react-icons/si";
-import logoSrc from "/logo.png";
-
 export default function Footer() {
   return (
     <footer className="bg-[#000000] text-white pt-16 pb-8 border-t border-white/10">
@@ -11,9 +9,9 @@ export default function Footer() {
           <div className="md:col-span-2">
             <a href="#hero" className="inline-block mb-5 hover:opacity-90 transition-opacity">
               <img
-                src={logoSrc}
-                alt="VTalk TV"
-                className="h-16 md:h-20 w-auto object-contain hover:scale-105 transition-transform duration-200"
+                src="/ns-media-logo.png"
+                alt="NS Media Creative Works Pvt. Ltd — VTalk TV"
+                className="h-24 md:h-28 lg:h-32 w-auto object-contain hover:scale-105 transition-transform duration-200"
               />
             </a>
             <p className="text-gray-400 max-w-sm text-sm leading-relaxed">

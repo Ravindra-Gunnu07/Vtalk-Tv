@@ -48,8 +48,9 @@ export default function Highlights() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
+          className="text-center"
         >
-          <h2 className="text-xs font-bold text-secondary tracking-[0.2em] uppercase mb-2">Our Impact</h2>
+          <h2 className="text-xs font-bold text-secondary tracking-[0.2em] uppercase mb-3">Our Impact</h2>
           <h3 className="text-3xl md:text-5xl font-bold text-foreground">By The Numbers</h3>
         </motion.div>
       </div>
