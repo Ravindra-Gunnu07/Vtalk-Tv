@@ -41,15 +41,17 @@ export default function About() {
                 }}
               />
               {/* Portrait image */}
-              <div className="w-64 h-64 md:w-80 md:h-80 rounded-full border-4 border-primary/30 shadow-2xl overflow-hidden relative z-10 bg-muted">
+              <div
+                className="w-[260px] h-[260px] md:w-[300px] md:h-[300px] rounded-full border-4 border-primary/40 overflow-hidden relative z-10 bg-muted"
+                style={{
+                  boxShadow:
+                    "0 0 0 4px rgba(29,78,216,0.25), 0 0 32px rgba(29,78,216,0.45), 0 0 72px rgba(29,78,216,0.2)",
+                }}
+              >
                 <img
-                  src="/ceo-portrait.png"
+                  src="/ceo.jpg"
                   alt="D. Niranjan Rao – Founder & CEO"
                   className="w-full h-full object-cover"
-                  onError={(e) => {
-                    e.currentTarget.src =
-                      "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1974&auto=format&fit=crop";
-                  }}
                 />
               </div>
             </div>
