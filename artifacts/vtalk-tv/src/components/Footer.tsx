@@ -6,7 +6,7 @@ export default function Footer() {
       <div className="mx-auto px-6 md:px-12 lg:px-20">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           {/* Brand */}
-          <div className="md:col-span-2 max-w-sm">
+          <div className="md:col-span-2">
             <a href="#hero" className="inline-block mb-6 hover:opacity-90 transition-opacity">
               <img
                 src="/ns-media-logo.png"
@@ -14,7 +14,7 @@ export default function Footer() {
                 className="h-48 md:h-56 lg:h-64 w-auto object-contain hover:scale-105 transition-transform duration-200"
               />
             </a>
-            <p className="text-gray-400 text-sm leading-relaxed max-w-sm">
+            <p className="text-gray-400 max-w-sm text-sm leading-relaxed ml-1 md:ml-2">
               Voices That Inspire. The premier talk TV platform delivering authentic stories and professional journalism.
             </p>
           </div>
@@ -23,7 +23,7 @@ export default function Footer() {
           <div>
             <h4 className="text-base font-semibold mb-5 text-gray-100 tracking-wide">Quick Links</h4>
             <ul className="space-y-3">
-              {['Home', 'About', 'Services', 'Highlights', 'Contact'].map((item) => (
+              {["Home", "About", "Services", "Highlights", "Contact"].map((item) => (
                 <li key={item}>
                   <a
                     href={`#${item.toLowerCase()}`}
