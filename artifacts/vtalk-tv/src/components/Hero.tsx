@@ -125,7 +125,7 @@ export default function Hero() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.12 }}
           >
-            <div className="absolute inset-0 rounded-xl p-[2px] rotating-neon-border" />
+            <div className="absolute inset-0 rounded-xl p-[2px] rotating-neon-border z-0" />
             <img
               src={bgImage}
               alt="Professional TV broadcast studio"
