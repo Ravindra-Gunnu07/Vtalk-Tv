@@ -70,33 +70,33 @@ export default function Navbar() {
     <nav
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-background/80 backdrop-blur-lg shadow-sm border-b border-border"
+          ? "bg-background/90 backdrop-blur-xl shadow-lg border-b border-border"
           : "bg-transparent"
       }`}
     >
-      <div className="container mx-auto px-4 md:px-6 h-20 flex items-center justify-between gap-4">
-        {/* Logo */}
+      <div className="mx-auto px-6 md:px-12 lg:px-20 h-20 flex items-center justify-between gap-6">
+        {/* Logo — bigger, left-padded */}
         <a
           href="#hero"
           onClick={(e) => scrollTo(e, "#hero")}
-          className="flex-shrink-0 flex items-center"
+          className="flex-shrink-0 flex items-center ml-1"
           data-testid="link-logo"
         >
           <img
             src={logoSrc}
             alt="VTalk TV Logo"
-            className="h-12 w-auto object-contain hover:scale-105 hover:opacity-90 transition-all duration-200"
+            className="h-14 md:h-16 w-auto object-contain transition-all duration-200 hover:scale-105 hover:opacity-90"
           />
         </a>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-1 bg-card/50 backdrop-blur-md rounded-full p-1 border border-border">
+        <div className="hidden md:flex items-center gap-1 bg-card/60 backdrop-blur-md rounded-full p-1 border border-border shadow-sm">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
               onClick={(e) => scrollTo(e, link.href)}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors relative ${
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 relative ${
                 activeSection === link.href.substring(1)
                   ? "text-primary-foreground"
                   : "text-foreground hover:text-primary hover:bg-muted"
@@ -115,26 +115,29 @@ export default function Navbar() {
           ))}
         </div>
 
-        {/* Right side: Dark mode toggle + Watch Now */}
+        {/* Right: dark toggle + CTA */}
         <div className="hidden md:flex items-center gap-3">
           <button
             onClick={() => setIsDark(!isDark)}
-            className="w-10 h-10 rounded-full flex items-center justify-center border border-border bg-card/50 hover:bg-muted transition-all duration-200 text-foreground"
+            className="w-10 h-10 rounded-full flex items-center justify-center border border-border bg-card/60 hover:bg-muted text-foreground transition-all duration-200 hover:scale-105"
             data-testid="button-dark-mode-toggle"
             aria-label="Toggle dark mode"
           >
             {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
-          <Button className="rounded-full font-semibold" data-testid="button-nav-watch-now">
+          <Button
+            className="rounded-full font-semibold px-6 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-200"
+            data-testid="button-nav-watch-now"
+          >
             Watch Now
           </Button>
         </div>
 
-        {/* Mobile: dark toggle + hamburger */}
+        {/* Mobile controls */}
         <div className="md:hidden flex items-center gap-2">
           <button
             onClick={() => setIsDark(!isDark)}
-            className="w-9 h-9 rounded-full flex items-center justify-center border border-border bg-card/50 text-foreground"
+            className="w-9 h-9 rounded-full flex items-center justify-center border border-border bg-card/60 text-foreground transition-all duration-200"
             data-testid="button-mobile-dark-toggle"
             aria-label="Toggle dark mode"
           >
@@ -150,32 +153,32 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Nav Drawer */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="md:hidden overflow-hidden bg-background border-b border-border"
+            className="md:hidden overflow-hidden bg-background/95 backdrop-blur-xl border-b border-border"
           >
-            <div className="px-4 py-6 flex flex-col gap-4">
+            <div className="px-6 py-6 flex flex-col gap-3">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
                   onClick={(e) => scrollTo(e, link.href)}
-                  className={`text-lg font-medium p-2 rounded-lg ${
+                  className={`text-base font-medium px-4 py-3 rounded-xl transition-colors ${
                     activeSection === link.href.substring(1)
-                      ? "bg-primary/10 text-primary"
-                      : "text-foreground"
+                      ? "bg-primary/10 text-primary font-semibold"
+                      : "text-foreground hover:bg-muted"
                   }`}
                   data-testid={`link-mobile-nav-${link.name.toLowerCase()}`}
                 >
                   {link.name}
                 </a>
               ))}
-              <Button className="mt-4 rounded-full" data-testid="button-mobile-watch-now">
+              <Button className="mt-2 rounded-full" data-testid="button-mobile-watch-now">
                 Watch Now
               </Button>
             </div>
