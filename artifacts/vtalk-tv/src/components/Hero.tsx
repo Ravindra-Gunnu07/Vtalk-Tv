@@ -59,7 +59,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.16 }}
             >
-              The premier talk TV platform delivering authentic stories, in-depth
+              The premier V Talk TV platform delivering authentic stories, in-depth
               analysis, and professional journalism that connects communities across
               the nation.
             </motion.p>
@@ -125,15 +125,15 @@ export default function Hero() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.12 }}
           >
-            <div className="relative rounded-xl p-[10px] bg-black/20">
-              <div className="absolute inset-0 rounded-xl rotating-neon-border blur-[10px] opacity-90" />
-              <div className="absolute inset-[2px] rounded-[14px] bg-background z-10" />
+            <div className="relative rounded-xl p-[3px] bg-black/20">
+              <div className="absolute inset-0 rounded-xl rotating-neon-border blur-[2px] opacity-95" />
+              <div className="absolute inset-[1px] rounded-[11px] bg-background z-10" />
               <img
                 src={bgImage}
                 alt="Professional TV broadcast studio"
-                className="relative z-20 w-full h-full object-cover rounded-xl"
+                className="relative z-20 w-full h-full object-cover rounded-[10px]"
               />
-              <div className="absolute inset-[2px] rounded-[14px] bg-gradient-to-tr from-primary/15 via-transparent to-secondary/10 mix-blend-overlay z-30" />
+              <div className="absolute inset-[1px] rounded-[10px] bg-gradient-to-tr from-primary/10 via-transparent to-secondary/10 mix-blend-overlay z-30" />
             </div>
           </motion.div>
         </div>

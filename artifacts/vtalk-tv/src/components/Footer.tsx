@@ -7,7 +7,10 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           {/* Brand */}
           <div className="md:col-span-2">
-            <a href="#hero" className="inline-block mb-6 hover:opacity-90 transition-opacity">
+            <a
+              href="#hero"
+              className="inline-block mb-6 hover:opacity-90 transition-opacity"
+            >
               <img
                 src="/ns-media-logo.png"
                 alt="NS Media Creative Works Pvt. Ltd — VTalk TV"
@@ -15,30 +18,37 @@ export default function Footer() {
               />
             </a>
             <p className="text-gray-400 max-w-sm text-sm leading-relaxed ml-1 md:ml-2">
-              Voices That Inspire. The premier talk TV platform delivering authentic stories and professional journalism.
+              Voices That Inspire. The premier Vtalk TV platform delivering
+              authentic stories and professional journalism.
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-base font-semibold mb-5 text-gray-100 tracking-wide">Quick Links</h4>
+            <h4 className="text-base font-semibold mb-5 text-gray-100 tracking-wide">
+              Quick Links
+            </h4>
             <ul className="space-y-3">
-              {["Home", "About", "Services", "Highlights", "Contact"].map((item) => (
-                <li key={item}>
-                  <a
-                    href={`#${item.toLowerCase()}`}
-                    className="text-gray-400 hover:text-white text-sm transition-colors"
-                  >
-                    {item}
-                  </a>
-                </li>
-              ))}
+              {["Home", "About", "Services", "Highlights", "Contact"].map(
+                (item) => (
+                  <li key={item}>
+                    <a
+                      href={`#${item.toLowerCase()}`}
+                      className="text-gray-400 hover:text-white text-sm transition-colors"
+                    >
+                      {item}
+                    </a>
+                  </li>
+                ),
+              )}
             </ul>
           </div>
 
           {/* Socials */}
           <div>
-            <h4 className="text-base font-semibold mb-5 text-gray-100 tracking-wide">Follow Us</h4>
+            <h4 className="text-base font-semibold mb-5 text-gray-100 tracking-wide">
+              Follow Us
+            </h4>
             <div className="flex gap-3">
               <a
                 href="https://www.youtube.com/@VtalkTV"
@@ -75,10 +85,16 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-gray-500 text-sm">© 2024 VTALK TV. All rights reserved.</p>
+          <p className="text-gray-500 text-sm">
+            © 2024 VTALK TV. All rights reserved.
+          </p>
           <div className="flex gap-6 text-sm text-gray-500">
-            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+            <a href="#" className="hover:text-white transition-colors">
+              Privacy Policy
+            </a>
+            <a href="#" className="hover:text-white transition-colors">
+              Terms of Service
+            </a>
           </div>
         </div>
       </div>
