@@ -7,11 +7,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           {/* Brand */}
           <div className="md:col-span-2">
-            <a href="#hero" className="inline-block mb-5 hover:opacity-90 transition-opacity">
+            <a href="#hero" className="inline-block mb-6 hover:opacity-90 transition-opacity">
               <img
                 src="/ns-media-logo.png"
                 alt="NS Media Creative Works Pvt. Ltd — VTalk TV"
-                className="h-28 md:h-32 lg:h-36 w-auto object-contain hover:scale-105 transition-transform duration-200"
+                className="h-32 md:h-36 lg:h-40 w-auto object-contain hover:scale-105 transition-transform duration-200"
               />
             </a>
             <p className="text-gray-400 max-w-sm text-sm leading-relaxed">
