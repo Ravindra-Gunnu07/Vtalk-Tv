@@ -11,7 +11,7 @@ export default function Footer() {
               <img
                 src="/ns-media-logo.png"
                 alt="NS Media Creative Works Pvt. Ltd — VTalk TV"
-                className="h-24 md:h-28 lg:h-32 w-auto object-contain hover:scale-105 transition-transform duration-200"
+                className="h-28 md:h-32 lg:h-36 w-auto object-contain hover:scale-105 transition-transform duration-200"
               />
             </a>
             <p className="text-gray-400 max-w-sm text-sm leading-relaxed">

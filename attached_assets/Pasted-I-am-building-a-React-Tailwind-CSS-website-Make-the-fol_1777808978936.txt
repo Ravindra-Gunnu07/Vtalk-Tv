@@ -1,0 +1,110 @@
+I am building a React + Tailwind CSS website.
+
+Make the following updates:
+
+--------------------------------------------------
+
+1. GUEST GALLERY PAGE (IMPORTANT)
+
+- Use 9 real images stored in /public folder:
+
+/gallery1.jpg
+/gallery2.jpg
+/gallery3.jpg
+/gallery4.jpg
+/gallery5.jpg
+/gallery6.jpg
+/gallery7.jpg
+/gallery8.jpg
+/gallery9.jpg
+
+- Display them in a responsive grid:
+
+Desktop → 3 columns  
+Tablet → 2 columns  
+Mobile → 1 column  
+
+--------------------------------------------------
+
+2. IMAGE DISPLAY
+
+- Each image should:
+  - Fill the card properly
+  - Not distort
+  - Maintain good aspect ratio
+
+- Use:
+  object-cover
+  fixed height (h-[300px])
+
+--------------------------------------------------
+
+3. HOVER EFFECT (VERY IMPORTANT)
+
+When user hovers on image card:
+
+- Slight zoom (scale-110)
+- Add neon blue glow border
+- Smooth transition
+
+Use:
+box-shadow: 0 0 25px rgba(59,130,246,0.8)
+
+- Add overlay dark effect on hover
+
+--------------------------------------------------
+
+4. CARD DESIGN
+
+- Rounded corners
+- Overflow hidden
+- Dark background
+- Smooth animations
+
+--------------------------------------------------
+
+5. TITLE SECTION
+
+Add top section:
+
+"GUESTS" (small label)
+"Featured Guests" (main heading)
+
+Center aligned
+
+--------------------------------------------------
+
+6. NAVBAR
+
+- Ensure "Guest Gallery" button exists
+- It should navigate to /gallery
+
+--------------------------------------------------
+
+7. FOOTER LOGO FIX
+
+- Replace footer logo with NS Media + VTalk combined logo
+- Increase size significantly:
+
+h-28 md:h-32 lg:h-36
+
+- Ensure:
+  object-contain
+  proper alignment
+
+--------------------------------------------------
+
+8. CLEAN CODE
+
+- Keep code modular and responsive
+- Do not break existing layout
+- Maintain dark theme (black background)
+
+--------------------------------------------------
+
+OUTPUT:
+
+Provide updated:
+- GuestGallery.jsx
+- Footer.jsx
+- Navbar link (if needed)
