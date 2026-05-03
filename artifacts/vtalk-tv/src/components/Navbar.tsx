@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import logoSrc from "/logo.png";
 
 const navLinks = [
   { name: "Home", href: "#hero" },
@@ -15,28 +16,40 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isDark, setIsDark] = useState(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("vtalk-theme");
+      if (saved) return saved === "dark";
+      return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    }
+    return false;
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isDark) {
+      root.classList.add("dark");
+      localStorage.setItem("vtalk-theme", "dark");
+    } else {
+      root.classList.remove("dark");
+      localStorage.setItem("vtalk-theme", "light");
+    }
+  }, [isDark]);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
-
-      // Determine active section
       const sections = navLinks.map((link) => link.href.substring(1));
       let current = "";
       for (const section of sections) {
         const el = document.getElementById(section);
         if (el) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= 100) {
-            current = section;
-          }
+          if (rect.top <= 100) current = section;
         }
       }
-      if (current) {
-        setActiveSection(current);
-      }
+      if (current) setActiveSection(current);
     };
-
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -47,13 +60,9 @@ export default function Navbar() {
     const target = document.querySelector(href);
     if (target) {
       const headerOffset = 80;
-      const elementPosition = target.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth",
-      });
+      const offsetPosition =
+        target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+      window.scrollTo({ top: offsetPosition, behavior: "smooth" });
     }
   };
 
@@ -65,15 +74,19 @@ export default function Navbar() {
           : "bg-transparent"
       }`}
     >
-      <div className="container mx-auto px-4 md:px-6 h-20 flex items-center justify-between">
+      <div className="container mx-auto px-4 md:px-6 h-20 flex items-center justify-between gap-4">
         {/* Logo */}
         <a
           href="#hero"
           onClick={(e) => scrollTo(e, "#hero")}
-          className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-1"
+          className="flex-shrink-0 flex items-center"
           data-testid="link-logo"
         >
-          <span className="text-primary">V</span>TALK <span className="text-secondary">TV</span>
+          <img
+            src={logoSrc}
+            alt="VTalk TV Logo"
+            className="h-12 w-auto object-contain hover:scale-105 hover:opacity-90 transition-all duration-200"
+          />
         </a>
 
         {/* Desktop Nav */}
@@ -102,21 +115,39 @@ export default function Navbar() {
           ))}
         </div>
 
-        {/* Watch Now Button */}
-        <div className="hidden md:block">
+        {/* Right side: Dark mode toggle + Watch Now */}
+        <div className="hidden md:flex items-center gap-3">
+          <button
+            onClick={() => setIsDark(!isDark)}
+            className="w-10 h-10 rounded-full flex items-center justify-center border border-border bg-card/50 hover:bg-muted transition-all duration-200 text-foreground"
+            data-testid="button-dark-mode-toggle"
+            aria-label="Toggle dark mode"
+          >
+            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
           <Button className="rounded-full font-semibold" data-testid="button-nav-watch-now">
             Watch Now
           </Button>
         </div>
 
-        {/* Mobile Menu Toggle */}
-        <button
-          className="md:hidden p-2 text-foreground"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          data-testid="button-mobile-menu"
-        >
-          {isMobileMenuOpen ? <X /> : <Menu />}
-        </button>
+        {/* Mobile: dark toggle + hamburger */}
+        <div className="md:hidden flex items-center gap-2">
+          <button
+            onClick={() => setIsDark(!isDark)}
+            className="w-9 h-9 rounded-full flex items-center justify-center border border-border bg-card/50 text-foreground"
+            data-testid="button-mobile-dark-toggle"
+            aria-label="Toggle dark mode"
+          >
+            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+          <button
+            className="p-2 text-foreground"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            data-testid="button-mobile-menu"
+          >
+            {isMobileMenuOpen ? <X /> : <Menu />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Nav Drawer */}

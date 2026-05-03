@@ -141,15 +141,15 @@
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .09);
 
-  --background: 222 47% 11%;
+  --background: 211 74% 17%;
   --foreground: 0 0% 100%;
-  --border: 217 32% 17%;
-  --card: 222 47% 11%;
+  --border: 211 50% 24%;
+  --card: 211 70% 20%;
   --card-foreground: 0 0% 100%;
-  --card-border: 217 32% 17%;
-  --sidebar: 222 47% 11%;
+  --card-border: 211 50% 24%;
+  --sidebar: 211 74% 17%;
   --sidebar-foreground: 0 0% 100%;
-  --sidebar-border: 217 32% 17%;
+  --sidebar-border: 211 50% 24%;
   --sidebar-primary: 221 83% 53%;
   --sidebar-primary-foreground: 0 0% 100%;
   --sidebar-accent: 217 32% 17%;
@@ -162,13 +162,13 @@
   --primary-foreground: 0 0% 100%;
   --secondary: 0 72% 51%;
   --secondary-foreground: 0 0% 100%;
-  --muted: 217 32% 17%;
-  --muted-foreground: 215 20% 65%;
-  --accent: 217 32% 17%;
+  --muted: 211 55% 22%;
+  --muted-foreground: 215 30% 70%;
+  --accent: 211 55% 22%;
   --accent-foreground: 0 0% 100%;
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
-  --input: 217 32% 17%;
+  --input: 211 50% 24%;
   --ring: 221 83% 53%;
   
   --chart-1: 221 83% 53%;
@@ -194,6 +194,7 @@
 
   body {
     @apply font-sans antialiased bg-background text-foreground;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   html {
