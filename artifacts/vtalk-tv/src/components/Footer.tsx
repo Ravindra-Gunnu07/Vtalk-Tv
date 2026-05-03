@@ -14,7 +14,7 @@ export default function Footer() {
                 className="h-48 md:h-56 lg:h-64 w-auto object-contain hover:scale-105 transition-transform duration-200"
               />
             </a>
-            <p className="text-gray-400 max-w-sm text-sm leading-relaxed">
+            <p className="text-gray-400 max-w-sm text-sm leading-relaxed ml-1 md:ml-2">
               Voices That Inspire. The premier talk TV platform delivering authentic stories and professional journalism.
             </p>
           </div>
