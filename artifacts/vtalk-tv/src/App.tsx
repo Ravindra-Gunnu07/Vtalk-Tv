@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
@@ -10,14 +10,45 @@ import Services from "@/components/Services";
 import Highlights from "@/components/Highlights";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import GuestGallery from "@/components/GuestGallery";
+
+function getPage() {
+  return window.location.pathname === "/gallery" ? "gallery" : "home";
+}
 
 function App() {
   const [showIntro, setShowIntro] = useState(true);
+  const [page, setPage] = useState<"home" | "gallery">(getPage);
+
+  // Listen to popstate (browser back/forward)
+  useEffect(() => {
+    const onPop = () => setPage(getPage());
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  // Expose navigate helper for Navbar to call
+  (window as any).__vtalkNavigate = (path: string) => {
+    window.history.pushState({}, "", path);
+    setPage(getPage());
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const handleIntroFinish = useCallback(() => {
     setShowIntro(false);
   }, []);
 
+  // Gallery page — no intro, no inner sections
+  if (page === "gallery") {
+    return (
+      <TooltipProvider>
+        <GuestGallery />
+        <Toaster />
+      </TooltipProvider>
+    );
+  }
+
+  // Main home page
   return (
     <TooltipProvider>
       {showIntro && <IntroVideo onFinish={handleIntroFinish} />}

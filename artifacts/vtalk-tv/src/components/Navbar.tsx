@@ -4,18 +4,24 @@ import { Menu, X, Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logoSrc from "/logo.png";
 
-const navLinks = [
+const hashLinks = [
   { name: "Home", href: "#hero" },
   { name: "About", href: "#about" },
   { name: "Services", href: "#services" },
   { name: "Highlights", href: "#highlights" },
+];
+
+const afterGalleryLinks = [
   { name: "Contact", href: "#contact" },
 ];
+
+const isGalleryPage = () => window.location.pathname === "/gallery";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [onGallery, setOnGallery] = useState(isGalleryPage);
   const [isDark, setIsDark] = useState(() => {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem("vtalk-theme");
@@ -37,9 +43,16 @@ export default function Navbar() {
   }, [isDark]);
 
   useEffect(() => {
+    const onPop = () => setOnGallery(isGalleryPage());
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
-      const sections = navLinks.map((l) => l.href.substring(1));
+      const allHash = [...hashLinks, ...afterGalleryLinks];
+      const sections = allHash.map((l) => l.href.substring(1));
       let current = "";
       for (const section of sections) {
         const el = document.getElementById(section);
@@ -51,14 +64,72 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const navigate = (path: string) => {
+    if ((window as any).__vtalkNavigate) {
+      (window as any).__vtalkNavigate(path);
+    } else {
+      window.location.href = path;
+    }
+    setIsMobileMenuOpen(false);
+    setOnGallery(path === "/gallery");
+  };
+
   const scrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setIsMobileMenuOpen(false);
+    // If on gallery page, navigate home first then scroll
+    if (onGallery) {
+      navigate("/");
+      setTimeout(() => {
+        const target = document.querySelector(href);
+        if (target) {
+          const top = target.getBoundingClientRect().top + window.pageYOffset - 80;
+          window.scrollTo({ top, behavior: "smooth" });
+        }
+      }, 200);
+      return;
+    }
     const target = document.querySelector(href);
     if (target) {
       const top = target.getBoundingClientRect().top + window.pageYOffset - 80;
       window.scrollTo({ top, behavior: "smooth" });
     }
+  };
+
+  const allNavLinks = [...hashLinks, ...afterGalleryLinks];
+
+  const renderDesktopLink = (link: { name: string; href: string }) => {
+    const isActive = !onGallery && activeSection === link.href.substring(1);
+    return (
+      <a
+        key={link.name}
+        href={link.href}
+        onClick={(e) => scrollTo(e, link.href)}
+        className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 relative ${
+          isActive
+            ? "text-primary-foreground"
+            : "text-foreground hover:text-primary hover:bg-muted"
+        }`}
+        style={isActive ? { boxShadow: "0 0 12px 3px rgba(29,78,216,0.55), 0 0 24px 6px rgba(29,78,216,0.2)" } : {}}
+        data-testid={`link-nav-${link.name.toLowerCase()}`}
+      >
+        {isActive && (
+          <motion.div
+            layoutId="activePill"
+            className="absolute inset-0 bg-primary rounded-full -z-10"
+            transition={{ type: "spring", stiffness: 380, damping: 30 }}
+          />
+        )}
+        {link.name}
+        {isActive && (
+          <motion.span
+            layoutId="activeUnderline"
+            className="absolute bottom-0.5 left-1/2 -translate-x-1/2 h-0.5 w-4 bg-white/70 rounded-full"
+            transition={{ type: "spring", stiffness: 380, damping: 30 }}
+          />
+        )}
+      </a>
+    );
   };
 
   return (
@@ -69,11 +140,11 @@ export default function Navbar() {
           : "bg-transparent"
       }`}
     >
-      <div className="mx-auto px-6 md:px-12 lg:px-20 h-20 flex items-center justify-between gap-6">
+      <div className="mx-auto px-6 md:px-12 lg:px-20 h-20 flex items-center justify-between gap-4">
         {/* Logo */}
         <a
-          href="#hero"
-          onClick={(e) => scrollTo(e, "#hero")}
+          href="/"
+          onClick={(e) => { e.preventDefault(); navigate("/"); }}
           className="flex-shrink-0 flex items-center"
           data-testid="link-logo"
         >
@@ -85,44 +156,44 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-1 bg-card/60 backdrop-blur-md rounded-full p-1 border border-border shadow-sm">
-          {navLinks.map((link) => {
-            const isActive = activeSection === link.href.substring(1);
-            return (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={(e) => scrollTo(e, link.href)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 relative ${
-                  isActive
-                    ? "text-primary-foreground"
-                    : "text-foreground hover:text-primary hover:bg-muted"
-                }`}
-                style={
-                  isActive
-                    ? { boxShadow: "0 0 12px 3px rgba(29,78,216,0.55), 0 0 24px 6px rgba(29,78,216,0.2)" }
-                    : {}
-                }
-                data-testid={`link-nav-${link.name.toLowerCase()}`}
-              >
-                {isActive && (
-                  <motion.div
-                    layoutId="activePill"
-                    className="absolute inset-0 bg-primary rounded-full -z-10"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  />
-                )}
-                {link.name}
-                {isActive && (
-                  <motion.span
-                    layoutId="activeUnderline"
-                    className="absolute bottom-0.5 left-1/2 -translate-x-1/2 h-0.5 w-4 bg-white/70 rounded-full"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  />
-                )}
-              </a>
-            );
-          })}
+        <div className="hidden md:flex items-center gap-1 bg-card/60 backdrop-blur-md rounded-full p-1 border border-border shadow-sm flex-wrap justify-center">
+          {/* Hash links (Home → Highlights) */}
+          {hashLinks.map(renderDesktopLink)}
+
+          {/* Guest Gallery — page link */}
+          <button
+            onClick={() => navigate("/gallery")}
+            className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 relative ${
+              onGallery
+                ? "text-primary-foreground"
+                : "text-foreground hover:text-primary hover:bg-muted"
+            }`}
+            style={
+              onGallery
+                ? { boxShadow: "0 0 12px 3px rgba(29,78,216,0.55), 0 0 24px 6px rgba(29,78,216,0.2)" }
+                : {}
+            }
+            data-testid="link-nav-guest-gallery"
+          >
+            {onGallery && (
+              <motion.div
+                layoutId="activePill"
+                className="absolute inset-0 bg-primary rounded-full -z-10"
+                transition={{ type: "spring", stiffness: 380, damping: 30 }}
+              />
+            )}
+            Guest Gallery
+            {onGallery && (
+              <motion.span
+                layoutId="activeUnderline"
+                className="absolute bottom-0.5 left-1/2 -translate-x-1/2 h-0.5 w-4 bg-white/70 rounded-full"
+                transition={{ type: "spring", stiffness: 380, damping: 30 }}
+              />
+            )}
+          </button>
+
+          {/* Contact */}
+          {afterGalleryLinks.map(renderDesktopLink)}
         </div>
 
         {/* Right: dark toggle + CTA */}
@@ -177,13 +248,13 @@ export default function Navbar() {
             className="md:hidden overflow-hidden bg-background/95 backdrop-blur-xl border-b border-border"
           >
             <div className="px-6 py-6 flex flex-col gap-3">
-              {navLinks.map((link) => (
+              {hashLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
                   onClick={(e) => scrollTo(e, link.href)}
                   className={`text-base font-medium px-4 py-3 rounded-xl transition-colors ${
-                    activeSection === link.href.substring(1)
+                    !onGallery && activeSection === link.href.substring(1)
                       ? "bg-primary/10 text-primary font-semibold"
                       : "text-foreground hover:bg-muted"
                   }`}
@@ -192,6 +263,36 @@ export default function Navbar() {
                   {link.name}
                 </a>
               ))}
+
+              {/* Guest Gallery mobile */}
+              <button
+                onClick={() => navigate("/gallery")}
+                className={`text-left text-base font-medium px-4 py-3 rounded-xl transition-colors ${
+                  onGallery
+                    ? "bg-primary/10 text-primary font-semibold"
+                    : "text-foreground hover:bg-muted"
+                }`}
+                data-testid="link-mobile-nav-guest-gallery"
+              >
+                Guest Gallery
+              </button>
+
+              {afterGalleryLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={(e) => scrollTo(e, link.href)}
+                  className={`text-base font-medium px-4 py-3 rounded-xl transition-colors ${
+                    !onGallery && activeSection === link.href.substring(1)
+                      ? "bg-primary/10 text-primary font-semibold"
+                      : "text-foreground hover:bg-muted"
+                  }`}
+                  data-testid={`link-mobile-nav-${link.name.toLowerCase()}`}
+                >
+                  {link.name}
+                </a>
+              ))}
+
               <a
                 href="https://www.youtube.com/@VtalkTV"
                 target="_blank"
