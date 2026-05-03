@@ -80,7 +80,7 @@ export default function Navbar() {
           <img
             src={logoSrc}
             alt="VTalk TV Logo"
-            className="h-14 md:h-16 w-auto object-contain transition-all duration-200 hover:scale-105 hover:opacity-90"
+            className="h-16 md:h-20 lg:h-24 w-auto object-contain transition-all duration-200 hover:scale-105 hover:opacity-90"
           />
         </a>
 

@@ -5,14 +5,14 @@ export default function About() {
   return (
     <section id="about" className="py-24 bg-card">
       <div className="container mx-auto px-6 md:px-12 lg:px-20">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Left Column - Image */}
+        <div className="grid lg:grid-cols-2 gap-16 items-start">
+          {/* Left Column - Image + CEO name close to image */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="flex flex-col items-center gap-6"
+            className="flex flex-col items-center gap-3"
           >
             {/* Portrait with neon ring */}
             <div className="relative flex items-center justify-center">
@@ -40,7 +40,6 @@ export default function About() {
                   border: "2px solid rgba(29,78,216,0.3)",
                 }}
               />
-
               {/* Portrait image */}
               <div className="w-64 h-64 md:w-80 md:h-80 rounded-full border-4 border-primary/30 shadow-2xl overflow-hidden relative z-10 bg-muted">
                 <img
@@ -55,29 +54,16 @@ export default function About() {
               </div>
             </div>
 
-            {/* Name + badge — below image, no overlap */}
-            <div className="flex flex-col items-center gap-3 text-center">
-              <motion.div
-                className="bg-background rounded-2xl px-5 py-3 shadow-xl border border-border"
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-              >
-                <div className="text-3xl font-bold text-primary">10+</div>
-                <div className="text-sm font-medium text-muted-foreground">Years in Media</div>
-              </motion.div>
-
-              <motion.p
-                className="text-base font-semibold text-foreground"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.4 }}
-              >
-                D. Niranjan Rao – Founder &amp; CEO
-              </motion.p>
-            </div>
+            {/* CEO name — immediately below image */}
+            <motion.p
+              className="text-base font-semibold text-foreground text-center mt-1"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+            >
+              D. Niranjan Rao – Founder &amp; CEO
+            </motion.p>
           </motion.div>
 
           {/* Right Column - Content */}
@@ -86,12 +72,29 @@ export default function About() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="flex flex-col gap-8"
+            className="flex flex-col gap-8 pt-4"
           >
             <div>
               <h2 className="text-sm font-bold text-secondary tracking-widest uppercase mb-2">About Us</h2>
-              <h3 className="text-3xl md:text-5xl font-bold text-foreground mb-6">Real Voices. Real Stories.</h3>
-              <p className="text-lg text-muted-foreground mb-4">
+
+              {/* Heading + "10+ Years" badge side by side */}
+              <div className="flex flex-wrap items-start gap-4 mb-6">
+                <h3 className="text-3xl md:text-5xl font-bold text-foreground leading-tight">
+                  Real Voices.<br />Real Stories.
+                </h3>
+                <motion.div
+                  className="mt-1 flex-shrink-0 bg-primary/10 border border-primary/30 rounded-2xl px-4 py-3 shadow-md"
+                  initial={{ opacity: 0, scale: 0.85 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.25 }}
+                >
+                  <div className="text-2xl font-bold text-primary">10+</div>
+                  <div className="text-xs font-medium text-muted-foreground whitespace-nowrap">Years in Media</div>
+                </motion.div>
+              </div>
+
+              <p className="text-base text-muted-foreground leading-relaxed">
                 Founded with the belief that journalism should empower and unite, VTALK TV has grown from a local broadcast into a national media powerhouse. We provide a platform for stories that matter, analysis that is rigorous, and conversations that challenge the status quo.
               </p>
             </div>

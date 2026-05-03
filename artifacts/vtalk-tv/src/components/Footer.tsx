@@ -13,7 +13,7 @@ export default function Footer() {
               <img
                 src={logoSrc}
                 alt="VTalk TV"
-                className="h-14 w-auto object-contain hover:scale-105 transition-transform duration-200"
+                className="h-16 md:h-20 w-auto object-contain hover:scale-105 transition-transform duration-200"
               />
             </a>
             <p className="text-gray-400 max-w-sm text-sm leading-relaxed">

@@ -1,7 +1,6 @@
-import React, { useRef, useEffect, useState } from "react";
+import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Radio, Mic2, Briefcase, Video, Camera, Globe } from "lucide-react";
-import logoSrc from "/logo.png";
 
 const servicesData = [
   {
@@ -42,7 +41,6 @@ const servicesData = [
   },
 ];
 
-// Duplicate for seamless infinite loop
 const allCards = [...servicesData, ...servicesData];
 
 export default function Services() {
@@ -56,44 +54,24 @@ export default function Services() {
       <div className="absolute bottom-0 left-0 w-1/4 h-1/4 bg-secondary/5 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="relative z-10">
-        {/* Header */}
-        <div className="px-6 md:px-12 lg:px-20 mb-14">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 max-w-[1400px] mx-auto">
-            {/* Logo left */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="flex-shrink-0"
-            >
-              <img
-                src={logoSrc}
-                alt="VTalk TV"
-                className="h-16 md:h-20 w-auto object-contain hover:scale-105 hover:opacity-90 transition-all duration-200"
-              />
-            </motion.div>
-
-            {/* Title right */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="md:text-right"
-            >
-              <h2 className="text-xs font-bold text-primary tracking-[0.2em] uppercase mb-2">
-                Our Expertise
-              </h2>
-              <h3 className="text-3xl md:text-5xl font-bold text-foreground mb-3">
-                Premium Broadcast Services
-              </h3>
-              <p className="text-base text-muted-foreground max-w-xl md:ml-auto">
-                Cutting-edge technology and journalistic integrity delivering unparalleled media experiences.
-              </p>
-            </motion.div>
-          </div>
-        </div>
+        {/* Centered header block */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center px-6 md:px-12 lg:px-20 mb-14"
+        >
+          <h2 className="text-sm md:text-base font-bold text-primary tracking-[0.25em] uppercase mb-3">
+            Our Expertise
+          </h2>
+          <h3 className="text-3xl md:text-5xl font-bold text-foreground mb-4">
+            Premium Broadcast Services
+          </h3>
+          <p className="text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            Cutting-edge technology and journalistic integrity delivering unparalleled media experiences.
+          </p>
+        </motion.div>
 
         {/* Auto-scroll marquee */}
         <div
@@ -102,15 +80,19 @@ export default function Services() {
           onMouseLeave={() => setPaused(false)}
         >
           {/* Left fade */}
-          <div className="absolute left-0 top-0 bottom-0 w-24 z-10 pointer-events-none"
-            style={{ background: "linear-gradient(to right, hsl(var(--background)), transparent)" }} />
+          <div
+            className="absolute left-0 top-0 bottom-0 w-24 z-10 pointer-events-none"
+            style={{ background: "linear-gradient(to right, hsl(var(--background)), transparent)" }}
+          />
           {/* Right fade */}
-          <div className="absolute right-0 top-0 bottom-0 w-24 z-10 pointer-events-none"
-            style={{ background: "linear-gradient(to left, hsl(var(--background)), transparent)" }} />
+          <div
+            className="absolute right-0 top-0 bottom-0 w-24 z-10 pointer-events-none"
+            style={{ background: "linear-gradient(to left, hsl(var(--background)), transparent)" }}
+          />
 
           <div
             ref={trackRef}
-            className="flex gap-6 py-4"
+            className="flex gap-6 py-4 px-4"
             style={{
               width: "max-content",
               animation: "marquee-scroll 28s linear infinite",
@@ -134,9 +116,7 @@ function ServiceCard({ service }: { service: typeof servicesData[0] }) {
       className="group flex-shrink-0 w-72 rounded-2xl border border-border bg-card p-6 cursor-default transition-all duration-300 relative overflow-hidden"
       whileHover={{ y: -6, scale: 1.02 }}
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
-      style={{
-        boxShadow: "0 4px 24px rgba(0,0,0,0.08)",
-      }}
+      style={{ boxShadow: "0 4px 24px rgba(0,0,0,0.08)" }}
       onMouseEnter={(e) => {
         (e.currentTarget as HTMLDivElement).style.boxShadow =
           `0 8px 40px ${service.accent}40, 0 0 0 1px ${service.accent}30`;
@@ -145,20 +125,16 @@ function ServiceCard({ service }: { service: typeof servicesData[0] }) {
         (e.currentTarget as HTMLDivElement).style.boxShadow = "0 4px 24px rgba(0,0,0,0.08)";
       }}
     >
-      {/* Top accent bar */}
       <div
         className="absolute inset-x-0 top-0 h-1 rounded-t-2xl transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"
         style={{ backgroundColor: service.accent }}
       />
-
-      {/* Icon */}
       <div
         className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110"
         style={{ backgroundColor: `${service.accent}18`, color: service.accent }}
       >
         <Icon className="w-6 h-6" />
       </div>
-
       <h4 className="text-lg font-bold text-foreground mb-2">{service.title}</h4>
       <p className="text-sm text-muted-foreground leading-relaxed">{service.description}</p>
     </motion.div>
