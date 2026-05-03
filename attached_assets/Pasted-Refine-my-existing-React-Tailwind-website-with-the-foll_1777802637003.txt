@@ -1,0 +1,110 @@
+Refine my existing React + Tailwind website with the following exact changes:
+
+--------------------------------------------------
+
+1. GLOBAL DARK MODE (IMPORTANT)
+
+- Apply full black dark mode (#000000) across entire website
+- Apply to:
+  navbar, hero, about, services, highlights, contact, footer
+
+- Ensure:
+  text = white
+  secondary text = gray-300
+  cards = #111111 or gray-900
+  borders = subtle gray
+
+- Add smooth transition between light and dark mode
+
+--------------------------------------------------
+
+2. LOGO FIX (VERY IMPORTANT)
+
+- Replace all instances of text "VTALK TV" with actual logo image
+- Increase logo size:
+  use h-14 md:h-16
+- Apply in:
+  navbar
+  footer
+  any other sections
+
+- Ensure correct path:
+  /vtalk-logo.png
+
+- Add hover scale effect
+
+--------------------------------------------------
+
+3. NAVBAR IMPROVEMENTS
+
+- Rename "Watch Now" button → "Visit Channel"
+
+- Add hyperlink:
+  https://www.youtube.com/@VtalkTV
+
+- Add neon glow effect for active menu item:
+  - blue glow for active tab
+  - subtle animated underline
+
+--------------------------------------------------
+
+4. ABOUT SECTION FIXES
+
+- Add circular neon glow around image:
+  - blue outer glow
+  - subtle pulsing animation
+
+- Fix "10+ Years in Media" position:
+  - align properly below image
+  - do not overlap or shift
+
+- Add text below description:
+  "D. Niranjan Rao – Founder & CEO"
+
+--------------------------------------------------
+
+5. SERVICES SCROLL (ALREADY EXISTS)
+
+- Keep left auto-scroll as is
+- Ensure smooth infinite loop
+- Pause on hover
+
+--------------------------------------------------
+
+6. HIGHLIGHTS SCROLL (NEW)
+
+- Implement horizontal auto-scroll in opposite direction (right direction)
+
+- Same requirements:
+  - infinite loop
+  - smooth animation
+  - pause on hover
+
+--------------------------------------------------
+
+7. NAVBAR NEON EFFECT
+
+- Add glow effect on active tab:
+  - blue glow (box-shadow)
+  - smooth transition
+
+--------------------------------------------------
+
+8. FOOTER FIX
+
+- Replace text logo with actual VTalk logo image
+- Ensure correct rendering
+- Increase size slightly
+
+--------------------------------------------------
+
+9. OUTPUT
+
+Return updated:
+- Navbar.jsx
+- About.jsx
+- Highlights.jsx
+- Footer.jsx
+- Global styling changes
+
+Keep everything clean and production ready.

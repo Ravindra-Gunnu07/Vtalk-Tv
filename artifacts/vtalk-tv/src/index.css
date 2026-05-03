@@ -141,55 +141,70 @@
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .09);
 
-  --background: 211 74% 17%;
+  /* Pure black dark mode */
+  --background: 0 0% 0%;
   --foreground: 0 0% 100%;
-  --border: 211 50% 24%;
-  --card: 211 70% 20%;
+  --border: 0 0% 16%;
+  --card: 0 0% 7%;
   --card-foreground: 0 0% 100%;
-  --card-border: 211 50% 24%;
-  --sidebar: 211 74% 17%;
+  --card-border: 0 0% 16%;
+  --sidebar: 0 0% 0%;
   --sidebar-foreground: 0 0% 100%;
-  --sidebar-border: 211 50% 24%;
+  --sidebar-border: 0 0% 16%;
   --sidebar-primary: 221 83% 53%;
   --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 217 32% 17%;
+  --sidebar-accent: 0 0% 10%;
   --sidebar-accent-foreground: 0 0% 100%;
   --sidebar-ring: 221 83% 53%;
-  --popover: 222 47% 11%;
+  --popover: 0 0% 5%;
   --popover-foreground: 0 0% 100%;
-  --popover-border: 217 32% 17%;
+  --popover-border: 0 0% 16%;
   --primary: 221 83% 53%;
   --primary-foreground: 0 0% 100%;
   --secondary: 0 72% 51%;
   --secondary-foreground: 0 0% 100%;
-  --muted: 211 55% 22%;
-  --muted-foreground: 215 30% 70%;
-  --accent: 211 55% 22%;
+  --muted: 0 0% 10%;
+  --muted-foreground: 0 0% 72%;
+  --accent: 0 0% 10%;
   --accent-foreground: 0 0% 100%;
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
-  --input: 211 50% 24%;
+  --input: 0 0% 16%;
   --ring: 221 83% 53%;
-  
+
   --chart-1: 221 83% 53%;
   --chart-2: 0 72% 51%;
-  --chart-3: 215 20% 65%;
+  --chart-3: 0 0% 72%;
   --chart-4: 0 0% 100%;
-  --chart-5: 217 32% 17%;
+  --chart-5: 0 0% 10%;
 
-  --shadow-2xs: 0px 2px 0px 0px rgba(0,0,0,0.1);
-  --shadow-xs: 0px 2px 0px 0px rgba(0,0,0,0.1);
-  --shadow-sm: 0px 2px 0px 0px rgba(0,0,0,0.1), 0px 1px 2px -1px rgba(0,0,0,0.1);
-  --shadow: 0px 4px 6px -1px rgba(0,0,0,0.1), 0px 2px 4px -2px rgba(0,0,0,0.1);
-  --shadow-md: 0px 2px 0px 0px rgba(0,0,0,0.1), 0px 2px 4px -1px rgba(0,0,0,0.1);
-  --shadow-lg: 0px 2px 0px 0px rgba(0,0,0,0.1), 0px 4px 6px -1px rgba(0,0,0,0.1);
-  --shadow-xl: 0px 2px 0px 0px rgba(0,0,0,0.1), 0px 8px 10px -1px rgba(0,0,0,0.1);
-  --shadow-2xl: 0px 2px 0px 0px rgba(0,0,0,0.1);
+  --shadow-2xs: 0px 2px 0px 0px rgba(0,0,0,0.4);
+  --shadow-xs: 0px 2px 0px 0px rgba(0,0,0,0.4);
+  --shadow-sm: 0px 2px 0px 0px rgba(0,0,0,0.4), 0px 1px 2px -1px rgba(0,0,0,0.4);
+  --shadow: 0px 4px 6px -1px rgba(0,0,0,0.4), 0px 2px 4px -2px rgba(0,0,0,0.4);
+  --shadow-md: 0px 2px 0px 0px rgba(0,0,0,0.4), 0px 2px 4px -1px rgba(0,0,0,0.4);
+  --shadow-lg: 0px 2px 0px 0px rgba(0,0,0,0.4), 0px 4px 6px -1px rgba(0,0,0,0.4);
+  --shadow-xl: 0px 2px 0px 0px rgba(0,0,0,0.4), 0px 8px 10px -1px rgba(0,0,0,0.4);
+  --shadow-2xl: 0px 2px 0px 0px rgba(0,0,0,0.4);
 }
 
 @keyframes marquee-scroll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
+}
+
+@keyframes marquee-scroll-reverse {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes neon-pulse {
+  0%, 100% { box-shadow: 0 0 8px 2px rgba(29, 78, 216, 0.5); }
+  50% { box-shadow: 0 0 20px 6px rgba(29, 78, 216, 0.8), 0 0 40px 12px rgba(29, 78, 216, 0.3); }
+}
+
+.neon-ring {
+  animation: neon-pulse 2.5s ease-in-out infinite;
 }
 
 @layer base {

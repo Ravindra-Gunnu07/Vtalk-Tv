@@ -39,14 +39,11 @@ export default function Navbar() {
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
-      const sections = navLinks.map((link) => link.href.substring(1));
+      const sections = navLinks.map((l) => l.href.substring(1));
       let current = "";
       for (const section of sections) {
         const el = document.getElementById(section);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 100) current = section;
-        }
+        if (el && el.getBoundingClientRect().top <= 100) current = section;
       }
       if (current) setActiveSection(current);
     };
@@ -59,10 +56,8 @@ export default function Navbar() {
     setIsMobileMenuOpen(false);
     const target = document.querySelector(href);
     if (target) {
-      const headerOffset = 80;
-      const offsetPosition =
-        target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
-      window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+      const top = target.getBoundingClientRect().top + window.pageYOffset - 80;
+      window.scrollTo({ top, behavior: "smooth" });
     }
   };
 
@@ -70,16 +65,16 @@ export default function Navbar() {
     <nav
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-background/90 backdrop-blur-xl shadow-lg border-b border-border"
+          ? "bg-background/95 backdrop-blur-xl shadow-lg border-b border-border"
           : "bg-transparent"
       }`}
     >
       <div className="mx-auto px-6 md:px-12 lg:px-20 h-20 flex items-center justify-between gap-6">
-        {/* Logo — bigger, left-padded */}
+        {/* Logo */}
         <a
           href="#hero"
           onClick={(e) => scrollTo(e, "#hero")}
-          className="flex-shrink-0 flex items-center ml-1"
+          className="flex-shrink-0 flex items-center"
           data-testid="link-logo"
         >
           <img
@@ -91,28 +86,43 @@ export default function Navbar() {
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-1 bg-card/60 backdrop-blur-md rounded-full p-1 border border-border shadow-sm">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={(e) => scrollTo(e, link.href)}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 relative ${
-                activeSection === link.href.substring(1)
-                  ? "text-primary-foreground"
-                  : "text-foreground hover:text-primary hover:bg-muted"
-              }`}
-              data-testid={`link-nav-${link.name.toLowerCase()}`}
-            >
-              {activeSection === link.href.substring(1) && (
-                <motion.div
-                  layoutId="activePill"
-                  className="absolute inset-0 bg-primary rounded-full -z-10"
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                />
-              )}
-              {link.name}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.href.substring(1);
+            return (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={(e) => scrollTo(e, link.href)}
+                className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 relative ${
+                  isActive
+                    ? "text-primary-foreground"
+                    : "text-foreground hover:text-primary hover:bg-muted"
+                }`}
+                style={
+                  isActive
+                    ? { boxShadow: "0 0 12px 3px rgba(29,78,216,0.55), 0 0 24px 6px rgba(29,78,216,0.2)" }
+                    : {}
+                }
+                data-testid={`link-nav-${link.name.toLowerCase()}`}
+              >
+                {isActive && (
+                  <motion.div
+                    layoutId="activePill"
+                    className="absolute inset-0 bg-primary rounded-full -z-10"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                )}
+                {link.name}
+                {isActive && (
+                  <motion.span
+                    layoutId="activeUnderline"
+                    className="absolute bottom-0.5 left-1/2 -translate-x-1/2 h-0.5 w-4 bg-white/70 rounded-full"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                )}
+              </a>
+            );
+          })}
         </div>
 
         {/* Right: dark toggle + CTA */}
@@ -125,19 +135,23 @@ export default function Navbar() {
           >
             {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
-          <Button
-            className="rounded-full font-semibold px-6 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-200"
-            data-testid="button-nav-watch-now"
+          <a
+            href="https://www.youtube.com/@VtalkTV"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="button-nav-visit-channel"
           >
-            Watch Now
-          </Button>
+            <Button className="rounded-full font-semibold px-6 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-200">
+              Visit Channel
+            </Button>
+          </a>
         </div>
 
         {/* Mobile controls */}
         <div className="md:hidden flex items-center gap-2">
           <button
             onClick={() => setIsDark(!isDark)}
-            className="w-9 h-9 rounded-full flex items-center justify-center border border-border bg-card/60 text-foreground transition-all duration-200"
+            className="w-9 h-9 rounded-full flex items-center justify-center border border-border bg-card/60 text-foreground"
             data-testid="button-mobile-dark-toggle"
             aria-label="Toggle dark mode"
           >
@@ -178,9 +192,16 @@ export default function Navbar() {
                   {link.name}
                 </a>
               ))}
-              <Button className="mt-2 rounded-full" data-testid="button-mobile-watch-now">
-                Watch Now
-              </Button>
+              <a
+                href="https://www.youtube.com/@VtalkTV"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2"
+              >
+                <Button className="w-full rounded-full" data-testid="button-mobile-visit-channel">
+                  Visit Channel
+                </Button>
+              </a>
             </div>
           </motion.div>
         )}

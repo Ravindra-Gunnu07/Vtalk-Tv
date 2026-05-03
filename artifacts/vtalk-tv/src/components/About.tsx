@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 export default function About() {
   return (
     <section id="about" className="py-24 bg-card">
-      <div className="container mx-auto px-4 md:px-6">
+      <div className="container mx-auto px-6 md:px-12 lg:px-20">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Left Column - Image */}
           <motion.div
@@ -12,31 +12,71 @@ export default function About() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="flex justify-center"
+            className="flex flex-col items-center gap-6"
           >
-            <div className="relative">
-              <div className="absolute inset-0 bg-primary rounded-full blur-2xl opacity-20 -z-10 transform scale-110"></div>
-              <div className="w-64 h-64 md:w-96 md:h-96 rounded-full border-8 border-background shadow-2xl overflow-hidden relative z-10 ring-4 ring-primary/20">
+            {/* Portrait with neon ring */}
+            <div className="relative flex items-center justify-center">
+              {/* Outer pulsing neon glow */}
+              <div
+                className="absolute rounded-full neon-ring"
+                style={{
+                  width: "calc(100% + 20px)",
+                  height: "calc(100% + 20px)",
+                  top: "-10px",
+                  left: "-10px",
+                  borderRadius: "50%",
+                  border: "2px solid rgba(29,78,216,0.6)",
+                }}
+              />
+              {/* Secondary ring */}
+              <div
+                className="absolute rounded-full"
+                style={{
+                  width: "calc(100% + 8px)",
+                  height: "calc(100% + 8px)",
+                  top: "-4px",
+                  left: "-4px",
+                  borderRadius: "50%",
+                  border: "2px solid rgba(29,78,216,0.3)",
+                }}
+              />
+
+              {/* Portrait image */}
+              <div className="w-64 h-64 md:w-80 md:h-80 rounded-full border-4 border-primary/30 shadow-2xl overflow-hidden relative z-10 bg-muted">
                 <img
                   src="/ceo-portrait.png"
-                  alt="VTALK TV Leadership"
+                  alt="D. Niranjan Rao – Founder & CEO"
                   className="w-full h-full object-cover"
                   onError={(e) => {
-                    e.currentTarget.src = "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1974&auto=format&fit=crop";
+                    e.currentTarget.src =
+                      "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1974&auto=format&fit=crop";
                   }}
                 />
               </div>
-              
-              <motion.div 
-                className="absolute -bottom-6 -right-6 bg-background rounded-2xl p-4 shadow-xl border border-border"
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+            </div>
+
+            {/* Name + badge — below image, no overlap */}
+            <div className="flex flex-col items-center gap-3 text-center">
+              <motion.div
+                className="bg-background rounded-2xl px-5 py-3 shadow-xl border border-border"
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.3 }}
+                transition={{ duration: 0.5, delay: 0.3 }}
               >
                 <div className="text-3xl font-bold text-primary">10+</div>
                 <div className="text-sm font-medium text-muted-foreground">Years in Media</div>
               </motion.div>
+
+              <motion.p
+                className="text-base font-semibold text-foreground"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.4 }}
+              >
+                D. Niranjan Rao – Founder &amp; CEO
+              </motion.p>
             </div>
           </motion.div>
 
@@ -56,23 +96,23 @@ export default function About() {
               </p>
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-8 mt-4">
-              <div className="bg-muted/50 p-6 rounded-2xl border border-border/50 hover:border-primary/30 transition-colors">
+            <div className="grid sm:grid-cols-2 gap-6">
+              <div className="bg-muted/50 p-6 rounded-2xl border border-border/50 hover:border-primary/40 transition-colors">
                 <h4 className="text-xl font-bold text-foreground mb-3 flex items-center gap-2">
-                  <span className="w-8 h-1 bg-primary rounded-full inline-block"></span>
+                  <span className="w-8 h-1 bg-primary rounded-full inline-block" />
                   Our Vision
                 </h4>
-                <p className="text-muted-foreground">
+                <p className="text-muted-foreground text-sm leading-relaxed">
                   To be the most trusted voice in media, fostering a well-informed and connected society.
                 </p>
               </div>
 
-              <div className="bg-muted/50 p-6 rounded-2xl border border-border/50 hover:border-secondary/30 transition-colors">
+              <div className="bg-muted/50 p-6 rounded-2xl border border-border/50 hover:border-secondary/40 transition-colors">
                 <h4 className="text-xl font-bold text-foreground mb-3 flex items-center gap-2">
-                  <span className="w-8 h-1 bg-secondary rounded-full inline-block"></span>
+                  <span className="w-8 h-1 bg-secondary rounded-full inline-block" />
                   Our Mission
                 </h4>
-                <p className="text-muted-foreground">
+                <p className="text-muted-foreground text-sm leading-relaxed">
                   Delivering stories that inform, inspire, and connect communities across the nation.
                 </p>
               </div>
