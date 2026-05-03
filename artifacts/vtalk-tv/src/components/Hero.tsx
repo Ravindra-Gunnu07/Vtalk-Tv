@@ -120,28 +120,20 @@ export default function Hero() {
 
           {/* Right — Visual */}
           <motion.div
-            className="relative lg:h-[560px] flex items-center justify-center rounded-xl overflow-hidden shadow-2xl border border-border/40"
+            className="relative lg:h-[560px] flex items-center justify-center"
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.12 }}
           >
-            <div className="absolute inset-0 rounded-xl p-[2px] rotating-neon-border z-0" />
-            <img
-              src={bgImage}
-              alt="Professional TV broadcast studio"
-              className="w-full h-full object-cover rounded-xl relative z-10"
-            />
-            <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 via-transparent to-secondary/10 mix-blend-overlay z-20 rounded-xl" />
-            {/* Play overlay */}
-            <div className="absolute inset-0 flex items-center justify-center z-30">
-              <motion.div
-                className="w-20 h-20 bg-primary/90 backdrop-blur-sm rounded-full flex items-center justify-center cursor-pointer shadow-2xl border-2 border-white/20"
-                whileHover={{ scale: 1.12 }}
-                whileTap={{ scale: 0.95 }}
-                transition={{ type: "spring", stiffness: 300 }}
-              >
-                <div className="w-0 h-0 border-y-8 border-y-transparent border-l-[14px] border-l-white ml-1" />
-              </motion.div>
+            <div className="relative rounded-xl p-[10px] bg-black/20">
+              <div className="absolute inset-0 rounded-xl rotating-neon-border blur-[10px] opacity-90" />
+              <div className="absolute inset-[2px] rounded-[14px] bg-background z-10" />
+              <img
+                src={bgImage}
+                alt="Professional TV broadcast studio"
+                className="relative z-20 w-full h-full object-cover rounded-xl"
+              />
+              <div className="absolute inset-[2px] rounded-[14px] bg-gradient-to-tr from-primary/15 via-transparent to-secondary/10 mix-blend-overlay z-30" />
             </div>
           </motion.div>
         </div>
