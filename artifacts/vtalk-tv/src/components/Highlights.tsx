@@ -49,19 +49,10 @@ export default function Highlights() {
           transition={{ duration: 0.5 }}
           className="text-center"
         >
-          <h2
-            className="font-extrabold tracking-[0.18em] uppercase mb-2"
-            style={{
-              fontSize: "clamp(2rem, 5vw, 3.5rem)",
-              background: "linear-gradient(135deg, #3B82F6 0%, #A855F7 50%, #3B82F6 100%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-            }}
-          >
-            OUR IMPACT
+          <h2 className="text-xs font-bold text-secondary tracking-[0.2em] uppercase mb-3">
+            Our Impact
           </h2>
-          <h3 className="text-2xl md:text-3xl font-bold text-foreground mt-1">
+          <h3 className="text-3xl md:text-5xl font-bold text-foreground">
             Voices That Matter
           </h3>
         </motion.div>
