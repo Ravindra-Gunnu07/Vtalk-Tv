@@ -85,7 +85,7 @@ export default function Contact() {
               <img
                 src="/logo.png"
                 alt="VTalk TV"
-                className="h-20 md:h-24 w-auto object-contain"
+                className="h-[5.75rem] md:h-[6.5rem] w-auto object-contain"
               />
             </div>
 
