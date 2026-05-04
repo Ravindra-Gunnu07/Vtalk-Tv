@@ -74,17 +74,14 @@ export default function Contact() {
     <section id="contact" className="py-24 bg-background relative">
       <div className="mx-auto px-6 md:px-12 lg:px-20">
         <div className="grid lg:grid-cols-2 gap-16">
-
-          {/* Left Column — Logo first, then contact info */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="flex flex-col"
+            className="flex flex-col items-center text-center"
           >
-            {/* Logo at the top */}
-            <div className="mb-8">
+            <div className="mb-4">
               <img
                 src="/logo.png"
                 alt="VTalk TV"
@@ -92,19 +89,17 @@ export default function Contact() {
               />
             </div>
 
-            {/* Heading + description below logo */}
             <h2 className="text-sm font-bold text-primary tracking-widest uppercase mb-2">
               Get In Touch
             </h2>
             <h3 className="text-3xl md:text-5xl font-bold text-foreground mb-6">
               Let's Start a Conversation.
             </h3>
-            <p className="text-base text-muted-foreground mb-10 max-w-md leading-relaxed">
+            <p className="text-base text-muted-foreground mb-10 max-w-md leading-relaxed mx-auto">
               Whether you're interested in advertising, partnerships, or have a story to share, our team is ready to listen.
             </p>
 
-            <div className="flex flex-col gap-6 mb-12">
-              {/* Phone */}
+            <div className="flex flex-col gap-6 mb-12 text-left w-full max-w-md">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0 mt-0.5">
                   <Phone className="w-5 h-5" />
@@ -126,7 +121,6 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* Email */}
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary flex-shrink-0 mt-0.5">
                   <Mail className="w-5 h-5" />
@@ -142,7 +136,6 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* Address */}
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center text-foreground flex-shrink-0 mt-0.5">
                   <MapPin className="w-5 h-5" />
@@ -157,12 +150,11 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Social icons */}
-            <div>
+            <div className="w-full max-w-md">
               <p className="text-xs font-bold uppercase tracking-[0.15em] mb-4 text-foreground">
                 Connect With Us
               </p>
-              <div className="flex gap-3">
+              <div className="flex gap-3 justify-center">
                 {socials.map(({ Icon, color, href, label }) => (
                   <a
                     key={label}
@@ -179,7 +171,6 @@ export default function Contact() {
             </div>
           </motion.div>
 
-          {/* Right Column — Form */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

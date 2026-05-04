@@ -10,14 +10,11 @@ export default function Hero() {
       id="hero"
       className="relative min-h-screen pt-20 flex items-center overflow-hidden bg-background"
     >
-      {/* Background glows */}
       <div className="absolute top-1/4 -right-1/4 w-1/2 h-1/2 bg-primary/10 rounded-full blur-[140px] -z-10" />
       <div className="absolute bottom-0 -left-1/4 w-1/2 h-1/2 bg-secondary/10 rounded-full blur-[140px] -z-10" />
 
       <div className="w-full px-6 md:px-12 lg:px-20 py-10 md:py-16">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center max-w-[1400px] mx-auto">
-
-          {/* Left — Text */}
           <div className="flex flex-col gap-5 z-10">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -65,7 +62,7 @@ export default function Hero() {
             </motion.p>
 
             <motion.div
-              className="flex flex-wrap items-center gap-3 mt-2"
+              className="flex flex-wrap items-center gap-3 mt-4"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.24 }}
@@ -77,7 +74,7 @@ export default function Hero() {
               >
                 <Button
                   size="lg"
-                  className="rounded-full h-12 px-8 text-base font-semibold shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 hover:scale-105 active:scale-95 transition-all duration-200"
+                  className="rounded-full h-12 px-8 text-base font-semibold shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 hover:scale-105 hover:shadow-[0_0_24px_rgba(59,130,246,0.35)] active:scale-95 transition-all duration-200"
                   data-testid="button-hero-watch-now"
                 >
                   <Play className="w-4 h-4 mr-2 fill-current" />
@@ -87,7 +84,7 @@ export default function Hero() {
               <Button
                 size="lg"
                 variant="outline"
-                className="rounded-full h-12 px-8 text-base font-semibold border-2 hover:bg-primary hover:text-white hover:border-primary hover:scale-105 active:scale-95 transition-all duration-200"
+                className="rounded-full h-12 px-8 text-base font-semibold border-2 hover:bg-primary hover:text-white hover:border-primary hover:scale-105 hover:shadow-[0_0_24px_rgba(59,130,246,0.25)] active:scale-95 transition-all duration-200"
                 data-testid="button-hero-learn-more"
               >
                 Learn More
@@ -95,7 +92,7 @@ export default function Hero() {
             </motion.div>
 
             <motion.div
-              className="flex items-center gap-4 pt-6 border-t border-border mt-2"
+              className="flex items-center gap-4 pt-6 border-t border-border mt-4"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.32 }}
@@ -117,14 +114,13 @@ export default function Hero() {
               <div>
                 <div className="flex items-center gap-1 text-sm font-semibold text-foreground">
                   <Users className="w-4 h-4 text-primary" />
-                  23K+ Subscribers
+                  22K+ Subscribers
                 </div>
                 <span className="text-xs text-muted-foreground">Join our growing community</span>
               </div>
             </motion.div>
           </div>
 
-          {/* Right — Visual with traveling neon border */}
           <motion.div
             className="relative lg:h-[560px] flex items-center justify-center"
             initial={{ opacity: 0, scale: 0.96 }}

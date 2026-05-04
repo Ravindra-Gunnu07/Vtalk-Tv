@@ -49,7 +49,7 @@ export default function Highlights() {
           transition={{ duration: 0.5 }}
           className="text-center"
         >
-          <h2 className="text-xs font-bold text-secondary tracking-[0.2em] uppercase mb-3">
+          <h2 className="text-[0.82rem] md:text-sm font-bold text-secondary tracking-[0.24em] uppercase mb-4 drop-shadow-[0_0_10px_rgba(59,130,246,0.25)]">
             Our Impact
           </h2>
           <h3 className="text-3xl md:text-5xl font-bold text-foreground">
@@ -63,12 +63,10 @@ export default function Highlights() {
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
-        {/* Left fade */}
         <div
           className="absolute left-0 top-0 bottom-0 w-24 z-10 pointer-events-none"
           style={{ background: "linear-gradient(to right, hsl(var(--card)), transparent)" }}
         />
-        {/* Right fade */}
         <div
           className="absolute right-0 top-0 bottom-0 w-24 z-10 pointer-events-none"
           style={{ background: "linear-gradient(to left, hsl(var(--card)), transparent)" }}
