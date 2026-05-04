@@ -70,14 +70,20 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.24 }}
             >
-              <Button
-                size="lg"
-                className="rounded-full h-12 px-8 text-base font-semibold shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 hover:scale-105 active:scale-95 transition-all duration-200"
-                data-testid="button-hero-watch-now"
+              <a
+                href="https://youtu.be/C1Xlt5xwiFo?si=cLIJY-Qvv0iocIqE"
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                <Play className="w-4 h-4 mr-2 fill-current" />
-                Watch Now
-              </Button>
+                <Button
+                  size="lg"
+                  className="rounded-full h-12 px-8 text-base font-semibold shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 hover:scale-105 active:scale-95 transition-all duration-200"
+                  data-testid="button-hero-watch-now"
+                >
+                  <Play className="w-4 h-4 mr-2 fill-current" />
+                  Watch Now
+                </Button>
+              </a>
               <Button
                 size="lg"
                 variant="outline"
@@ -118,22 +124,21 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* Right — Visual */}
+          {/* Right — Visual with traveling neon border */}
           <motion.div
             className="relative lg:h-[560px] flex items-center justify-center"
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.12 }}
           >
-            <div className="relative rounded-xl p-[2px] bg-background/80">
-              <div className="absolute inset-0 rounded-xl hero-neon-frame" />
-              <div className="absolute inset-[1px] rounded-[10px] bg-background z-10" />
+            <div className="hero-image-frame">
+              <div className="hero-neon-travel" />
               <img
                 src={bgImage}
                 alt="Professional TV broadcast studio"
-                className="relative z-20 w-full h-full object-cover rounded-[10px]"
+                className="hero-image-inner"
               />
-              <div className="absolute inset-[1px] rounded-[10px] bg-gradient-to-tr from-primary/10 via-transparent to-secondary/10 mix-blend-overlay z-30" />
+              <div className="absolute inset-[3px] rounded-[10px] bg-gradient-to-tr from-primary/10 via-transparent to-secondary/10 mix-blend-overlay z-30 pointer-events-none" />
             </div>
           </motion.div>
         </div>

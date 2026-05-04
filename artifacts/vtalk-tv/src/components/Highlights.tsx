@@ -34,7 +34,6 @@ const highlightsData = [
   },
 ];
 
-// Duplicate for infinite loop
 const allCards = [...highlightsData, ...highlightsData];
 
 export default function Highlights() {
@@ -50,12 +49,24 @@ export default function Highlights() {
           transition={{ duration: 0.5 }}
           className="text-center"
         >
-          <h2 className="text-xs font-bold text-secondary tracking-[0.2em] uppercase mb-3">Our Impact</h2>
-          <h3 className="text-3xl md:text-5xl font-bold text-foreground">By The Numbers</h3>
+          <h2
+            className="font-extrabold tracking-[0.18em] uppercase mb-2"
+            style={{
+              fontSize: "clamp(2rem, 5vw, 3.5rem)",
+              background: "linear-gradient(135deg, #3B82F6 0%, #A855F7 50%, #3B82F6 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
+            }}
+          >
+            OUR IMPACT
+          </h2>
+          <h3 className="text-2xl md:text-3xl font-bold text-foreground mt-1">
+            Voices That Matter
+          </h3>
         </motion.div>
       </div>
 
-      {/* Reverse-direction auto-scroll */}
       <div
         className="relative overflow-hidden"
         onMouseEnter={() => setPaused(true)}
@@ -103,25 +114,20 @@ function HighlightCard({ highlight }: { highlight: typeof highlightsData[0] }) {
         (e.currentTarget as HTMLDivElement).style.boxShadow = "none";
       }}
     >
-      {/* Top accent bar */}
       <div
         className="absolute inset-x-0 top-0 h-1 rounded-t-2xl transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300"
         style={{ backgroundColor: highlight.accent }}
       />
-
-      {/* Accent dot */}
       <div
         className="w-3 h-3 rounded-full mb-4"
         style={{ backgroundColor: highlight.accent }}
       />
-
       <h4 className="text-xl font-bold text-foreground mb-3 leading-tight">
         {highlight.title}
       </h4>
       <p className="text-sm text-muted-foreground leading-relaxed">
         {highlight.description}
       </p>
-
       <div
         className="w-10 h-0.5 rounded-full mt-5 transition-all duration-300 group-hover:w-16"
         style={{ backgroundColor: highlight.accent }}

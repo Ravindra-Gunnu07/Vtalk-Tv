@@ -74,14 +74,25 @@ export default function Contact() {
     <section id="contact" className="py-24 bg-background relative">
       <div className="mx-auto px-6 md:px-12 lg:px-20">
         <div className="grid lg:grid-cols-2 gap-16">
-          {/* Left Column - Contact Info */}
+
+          {/* Left Column — Logo first, then contact info */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="flex flex-col justify-center"
+            className="flex flex-col"
           >
+            {/* Logo at the top */}
+            <div className="mb-8">
+              <img
+                src="/logo.png"
+                alt="VTalk TV"
+                className="h-16 w-auto object-contain"
+              />
+            </div>
+
+            {/* Heading + description below logo */}
             <h2 className="text-sm font-bold text-primary tracking-widest uppercase mb-2">
               Get In Touch
             </h2>
@@ -168,7 +179,7 @@ export default function Contact() {
             </div>
           </motion.div>
 
-          {/* Right Column - Form */}
+          {/* Right Column — Form */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

@@ -203,21 +203,60 @@
   50% { box-shadow: 0 0 20px 6px rgba(29, 78, 216, 0.8), 0 0 40px 12px rgba(29, 78, 216, 0.3); }
 }
 
-@keyframes hero-neon-move {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
+@property --neon-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
 }
 
-.hero-neon-frame {
-  padding: 1px;
-  background: linear-gradient(90deg, rgba(59,130,246,1), rgba(168,85,247,1), rgba(59,130,246,1));
-  background-size: 200% 100%;
-  animation: hero-neon-move 4s linear infinite;
-  border-radius: 0.75rem;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+@keyframes neon-travel {
+  from { --neon-angle: 0deg; }
+  to   { --neon-angle: 360deg; }
+}
+
+/* Outer wrapper: reserves padding space for the border */
+.hero-image-frame {
+  position: relative;
+  border-radius: 0.875rem;
+  padding: 3px;
+  background: transparent;
+}
+
+/* The animated neon layer — conic gradient spins while frame stays static */
+.hero-neon-travel {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.875rem;
+  background: conic-gradient(
+    from var(--neon-angle),
+    rgba(59, 130, 246, 0.08)  0deg,
+    rgba(59, 130, 246, 0.08)  55deg,
+    rgba(59, 130, 246, 0.95)  75deg,
+    rgba(139, 92, 246, 1)     90deg,
+    rgba(59, 130, 246, 0.95) 105deg,
+    rgba(59, 130, 246, 0.08) 125deg,
+    rgba(59, 130, 246, 0.08) 360deg
+  );
+  animation: neon-travel 4s linear infinite;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  box-shadow: 0 0 10px rgba(59,130,246,0.45);
+  padding: 3px;
+  filter: blur(0.5px) drop-shadow(0 0 6px rgba(99, 130, 255, 0.7));
+  z-index: 1;
+}
+
+/* Image sits above the neon layer */
+.hero-image-inner {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0.625rem;
+  display: block;
 }
 
 .neon-ring {
